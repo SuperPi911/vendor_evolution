@@ -33,12 +33,17 @@ PRODUCT_PACKAGES += \
     SystemUIClocks-NumOverlap \
     SystemUIClocks-Weather
 
+# These static overlays mirror AOSP resource paths of the Google-branded apps.
+# Only apply them when those apps are actually shipped; with AOSP SystemUI/Settings
+# they fail aapt2 link because they reference Google-only resources.
+ifeq ($(TARGET_ENABLE_GOOGLE_SETTINGS),true)
 PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS += \
     vendor/unbundled_google/packages/SettingsGoogle/overlay/no-rro \
     vendor/unbundled_google/packages/SystemUIGoogle/overlay/no-rro
 PRODUCT_PACKAGE_OVERLAYS += \
     vendor/unbundled_google/packages/SettingsGoogle/overlay/no-rro \
     vendor/unbundled_google/packages/SystemUIGoogle/overlay/no-rro
+endif
 
 $(call inherit-product, vendor/pixel-style/config/common.mk)
 TARGET_INCLUDE_MOSEY ?= false
